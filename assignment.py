@@ -58,7 +58,38 @@ class User:
         else:
             return False
 # Exercise 4
+
 class Clock:
     def __init__(self):
-        # Write your code here
-        pass
+        self.__Hours=0    
+        self.__Minutes=0  
+
+    def SetTime(self, pHours, pMinutes):
+        if 0<=pHours<=23 and 0<=pMinutes<=59:
+            self.__Hours=pHours
+            self.__Minutes=pMinutes
+            return True
+        return False
+
+    def GetTime(self):
+        if self.__Hours< 10:
+            hh="0"+str(self.__Hours)
+        else:
+            hh=str(self.__Hours)
+
+        if self.__Minutes< 10:
+            mm="0"+str(self.__Minutes)
+        else:
+            mm=str(self.__Minutes)
+
+        return hh+":"+mm
+
+
+    def AddMinute(self):
+        self.__Minutes+=1
+        if self.__Minutes==60:
+            self.__Minutes=0
+            self.__Hours+=1
+            if self.__Hours==24:
+                self.__Hours=0
+
