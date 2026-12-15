@@ -1,0 +1,165 @@
+name: Autograding Tests
+
+on:
+  push:
+    paths:
+      - 'assignment.py'
+      - 'test_assignment.py'
+  workflow_dispatch:
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pytest
+        run: pip install -r requirements.txt
+
+      - name: Ex 1 - Player getters
+        id: ex1_player_getters
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 1 - Player getters
+          command: pytest test_assignment.py::test1_player_getters
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 1 - AddPoints
+        id: ex1_add_points
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 1 - AddPoints
+          command: pytest test_assignment.py::test1_add_points
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 1 - Attributes are private
+        id: ex1_attributes_are_private
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 1 - Attributes are private
+          command: pytest test_assignment.py::test1_attributes_are_private
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 2 - Product getters
+        id: ex2_product_getters
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 2 - Product getters
+          command: pytest test_assignment.py::test2_product_getters
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 2 - SetPrice
+        id: ex2_set_price
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 2 - SetPrice
+          command: pytest test_assignment.py::test2_set_price
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 2 - SetStock
+        id: ex2_set_stock
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 2 - SetStock
+          command: pytest test_assignment.py::test2_set_stock
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 3 - GetUsername and CheckPassword
+        id: ex3_username_and_check
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 3 - GetUsername and CheckPassword
+          command: pytest test_assignment.py::test3_username_and_check
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 3 - Password is hidden
+        id: ex3_password_is_hidden
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 3 - Password is hidden
+          command: pytest test_assignment.py::test3_password_is_hidden
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 3 - SetPassword
+        id: ex3_set_password
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 3 - SetPassword
+          command: pytest test_assignment.py::test3_set_password
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 4 - New clock
+        id: ex4_new_clock
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 4 - New clock
+          command: pytest test_assignment.py::test4_new_clock
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 4 - SetTime
+        id: ex4_set_time
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 4 - SetTime
+          command: pytest test_assignment.py::test4_set_time
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 4 - SetTime invalid
+        id: ex4_set_time_invalid
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 4 - SetTime invalid
+          command: pytest test_assignment.py::test4_set_time_invalid
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 4 - AddMinute
+        id: ex4_add_minute
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 4 - AddMinute
+          command: pytest test_assignment.py::test4_add_minute
+          timeout: 2
+          max-score: 1
+
+      - name: Autograding Reporter
+        uses: classroom-resources/autograding-grading-reporter@v1
+        env:
+          EX1_PLAYER_GETTERS_RESULTS: "${{ steps.ex1_player_getters.outputs.result }}"
+          EX1_ADD_POINTS_RESULTS: "${{ steps.ex1_add_points.outputs.result }}"
+          EX1_ATTRIBUTES_ARE_PRIVATE_RESULTS: "${{ steps.ex1_attributes_are_private.outputs.result }}"
+          EX2_PRODUCT_GETTERS_RESULTS: "${{ steps.ex2_product_getters.outputs.result }}"
+          EX2_SET_PRICE_RESULTS: "${{ steps.ex2_set_price.outputs.result }}"
+          EX2_SET_STOCK_RESULTS: "${{ steps.ex2_set_stock.outputs.result }}"
+          EX3_USERNAME_AND_CHECK_RESULTS: "${{ steps.ex3_username_and_check.outputs.result }}"
+          EX3_PASSWORD_IS_HIDDEN_RESULTS: "${{ steps.ex3_password_is_hidden.outputs.result }}"
+          EX3_SET_PASSWORD_RESULTS: "${{ steps.ex3_set_password.outputs.result }}"
+          EX4_NEW_CLOCK_RESULTS: "${{ steps.ex4_new_clock.outputs.result }}"
+          EX4_SET_TIME_RESULTS: "${{ steps.ex4_set_time.outputs.result }}"
+          EX4_SET_TIME_INVALID_RESULTS: "${{ steps.ex4_set_time_invalid.outputs.result }}"
+          EX4_ADD_MINUTE_RESULTS: "${{ steps.ex4_add_minute.outputs.result }}"
+        with:
+          runners: ex1_player_getters,ex1_add_points,ex1_attributes_are_private,ex2_product_getters,ex2_set_price,ex2_set_stock,ex3_username_and_check,ex3_password_is_hidden,ex3_set_password,ex4_new_clock,ex4_set_time,ex4_set_time_invalid,ex4_add_minute
